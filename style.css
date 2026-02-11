@@ -1,0 +1,156 @@
+/* RESET & TYPO */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #f4f6f8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* HEADER */
+.header {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.header h1 {
+    font-size: 36px;
+    color: #667eea;
+    letter-spacing: 1px;
+}
+
+/* GAME INFO */
+.game-info {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.game-info div {
+    background: #fff;
+    padding: 12px 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* GRID DES CARTES */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 120px);
+    grid-gap: 20px;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+/* CARTE */
+.card {
+    width: 120px;
+    height: 120px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+/* FACE AVANT ET FACE ARRIERE */
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+}
+
+.card-front {
+    background: #667eea;
+    color: #fff;
+}
+
+.card-back {
+    background: #fff;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    transform: rotateY(180deg);
+}
+
+/* BOUTON RESTART */
+#restartBtn {
+    padding: 12px 25px;
+    background: #48bb78;
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+#restartBtn:hover {
+    background: #38a169;
+    transform: scale(1.05);
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .grid {
+        grid-template-columns: repeat(3, 100px);
+        grid-gap: 15px;
+    }
+    .card {
+        width: 100px;
+        height: 100px;
+    }
+    .card-front, .card-back {
+        font-size: 36px;
+    }
+}
+
+/* Animation d'apparition des cartes */
+.card {
+    opacity: 0;
+    transform: scale(0.8);
+    animation: popIn 0.5s forwards;
+}
+
+@keyframes popIn {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Animation shake pour mauvaise paire */
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+
+.card.shake {
+    animation: shake 0.3s;
+}
